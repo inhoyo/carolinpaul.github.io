@@ -2,29 +2,154 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Du wünschtest das wäre deine Website</title>
-  <style>
-    html, body { margin: 0; }
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      box-sizing: border-box;
-      background: #fff;
-      color: #111;
-      font: 1.5rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-      text-align: center;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carolin Paul – Psychologin in Berlin | Voice Psychology</title>
+  <meta name="description" content="Carolin Paul, Psychologin (M.Sc.) aus Berlin. Kognitive Verhaltenstherapie online für Erwachsene – mit Schwerpunkt Musiker*innen, Performer*innen und Kreative.">
+  <meta name="theme-color" content="#fbfaf8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236d2c4c'/%3E%3Cpath d='M6 16q3-9 5 0t5 0 5 0 5 0' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="lang.js"></script>
 </head>
 <body>
-  <main>
-    <p>Du wünschtest das wäre deine Website</p>
-    <p>Liebe Grüße<br>IB</p>
+  <a class="skip" href="#main"><span lang="de">Zum Inhalt springen</span><span lang="en">Skip to content</span></a>
+  <header class="nav">
+    <a class="brand" href="#top">Carolin Paul<small>Voice Psychology</small></a>
+    <nav id="menu" class="menu">
+      <a href="#about"><span lang="de">Über mich</span><span lang="en">About</span></a>
+      <a href="#focus"><span lang="de">Themen</span><span lang="en">Topics</span></a>
+      <a href="#approach"><span lang="de">Arbeitsweise</span><span lang="en">Approach</span></a>
+      <a href="#path"><span lang="de">Werdegang</span><span lang="en">Background</span></a>
+      <a href="#contact"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set-lang="de" aria-label="Deutsch">DE</button>
+      <button type="button" data-set-lang="en" aria-label="English">EN</button>
+    </div>
+    <button type="button" class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menü / Menu"><i></i><i></i></button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="status rise" style="--d:0"><span lang="de">Online-Praxis aus Berlin · freie Plätze</span><span lang="en">Online practice from Berlin · accepting new clients</span></p>
+        <h1 class="rise" style="--d:1"><span lang="de">Sich selbst verstehen ist die Basis für Veränderung.</span><span lang="en">Understanding ourselves is the foundation for change.</span></h1>
+        <p class="lead rise" style="--d:2"><span lang="de">Ich bin Carolin Paul, Psychologin (M.Sc.). Ich arbeite mit Erwachsenen, besonders gern mit Menschen, die Musik machen oder auf der Bühne stehen.</span><span lang="en">I’m Carolin Paul, a psychologist (MSc). I work with adults, especially people who make music or perform.</span></p>
+        <div class="actions rise" style="--d:3">
+          <a class="btn" href="#contact"><span lang="de">Kostenloses Erstgespräch</span><span lang="en">Free intro call</span></a>
+          <a class="link" href="#about"><span lang="de">Mehr über mich</span><span lang="en">More about me</span></a>
+        </div>
+      </div>
+      <figure class="portrait rise" style="--d:2">
+        <img src="assets/carolin-paul.jpg" width="700" height="700" alt="Carolin Paul" fetchpriority="high">
+        <figcaption><span lang="de">Carolin Paul, Psychologin (sie/ihr)</span><span lang="en">Carolin Paul, psychologist (she/her)</span></figcaption>
+      </figure>
+    </section>
+    <canvas class="wave" aria-hidden="true"></canvas>
+
+    <section class="section split" id="about">
+      <h2 class="reveal"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
+      <div class="reveal">
+        <p class="big"><span lang="de">Mich fasziniert, wie unterschiedlich Menschen denken, fühlen und mit Herausforderungen umgehen.</span><span lang="en">I’m fascinated by how differently people think, feel and respond to challenges.</span></p>
+        <p><span lang="de">Psychologisches Wissen erkläre ich verständlich und alltagsnah, damit du dich besser verstehst und zunehmend selbst weiterkommst.</span><span lang="en">I explain psychology in plain, practical terms, so you understand yourself better and can increasingly find your own way.</span></p>
+        <details class="more">
+          <summary><span lang="de">Mehr lesen</span><span lang="en">Read more</span></summary>
+          <div lang="de"><p>Ich habe in verschiedenen psychotherapeutischen und psychologischen Arbeitsbereichen Erfahrungen gesammelt und befinde mich seit 2022 in der Ausbildung zur Psychologischen Psychotherapeutin mit Schwerpunkt Verhaltenstherapie. Meine selbstständige psychotherapeutische Tätigkeit erfolgt aktuell auf Grundlage meiner Heilkundeerlaubnis, beschränkt auf das Gebiet der Psychotherapie.</p><p>Auch durch mein internationales persönliches Umfeld kenne ich viele der Herausforderungen, die mit dem Leben zwischen verschiedenen Kulturen verbunden sein können.</p></div>
+          <div lang="en"><p>I have gained experience across various psychological and psychotherapeutic settings and have been training towards full professional licensure as a psychological psychotherapist in Germany since 2022, specialising in cognitive behavioural therapy. My independent psychotherapy practice currently operates under the German Heilpraktikergesetz, with a permit restricted to psychotherapy.</p><p>My international personal background has also given me insight into the challenges of navigating life between different cultures.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="music" id="music">
+      <div class="section split">
+        <h2 class="reveal"><span lang="de">Psychologie und Musik</span><span lang="en">Psychology and music</span></h2>
+        <div class="reveal">
+          <p class="big"><span lang="de">Ich mache selbst Musik und habe enge Kontakte in die professionelle Musikszene. Die Herausforderungen kreativer Berufe kenne ich.</span><span lang="en">I make music myself and have close ties to the professional music scene. I’m familiar with the challenges of creative work.</span></p>
+          <details class="more">
+          <summary><span lang="de">Mehr lesen</span><span lang="en">Read more</span></summary>
+          <div lang="de"><p>Bereits während meines Studiums verband ich diese Interessen durch meine gesangstherapeutische Weiterbildung und meine Masterarbeit zu emotions- und leistungspsychologischen Fragestellungen bei Rockbands. Durch meine eigene musikalische Aktivität und meine engen Kontakte in die professionelle Musikszene bin ich mit den besonderen Herausforderungen des kreativen Berufslebens vertraut.</p><p>Ein Schwerpunkt meiner Arbeit liegt daher auf der psychologischen Begleitung von Musiker*innen, Performer*innen und Menschen in kreativen Berufen, beispielsweise im Umgang mit Auftrittsängsten, Leistungsdruck und beruflichen Belastungen.</p></div>
+          <div lang="en"><p>During my studies, I combined these interests through my training in singing therapy and my master’s thesis exploring emotion and performance psychology in rock bands. Through my own musical activities and close connections within the professional music scene, I am familiar with the unique challenges of working in creative professions.</p><p>A particular focus of my work is therefore supporting musicians, performers and people in creative professions with challenges such as performance anxiety, performance pressure and work-related stress.</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split" id="focus">
+      <h2 class="reveal"><span lang="de">Womit du kommen kannst</span><span lang="en">What you can bring</span></h2>
+      <div class="reveal">
+        <ul class="topics">
+          <li><span lang="de">Auftrittsangst</span><span lang="en">Performance anxiety</span></li>
+          <li><span lang="de">Leistungsdruck</span><span lang="en">Performance pressure</span></li>
+          <li><span lang="de">Stress und berufliche Belastungen</span><span lang="en">Stress and strain at work</span></li>
+          <li><span lang="de">Verletzungsbedingter Stress in den darstellenden Künsten</span><span lang="en">Injury-related stress in the performing arts</span></li>
+          <li><span lang="de">Leben zwischen Kulturen</span><span lang="en">Life between cultures</span></li>
+          <li><span lang="de">Denk- und Verhaltensmuster, die dir nicht guttun</span><span lang="en">Patterns of thinking and behaviour that aren’t serving you</span></li>
+        </ul>
+        <p class="welcome"><span lang="de">Alle Lebensentwürfe, Herkünfte, sexuellen Orientierungen und Geschlechtsidentitäten sind willkommen, ausdrücklich auch die LGBTQ+-Community.</span><span lang="en">All ways of life, backgrounds, sexual orientations and gender identities are welcome, and explicitly the LGBTQ+ community.</span></p>
+      </div>
+    </section>
+
+    <section class="section split" id="approach">
+      <h2 class="reveal"><span lang="de">So arbeiten wir</span><span lang="en">How we work</span></h2>
+      <div class="reveal">
+        <p class="big"><span lang="de">Kognitive Verhaltenstherapie, auf Augenhöhe und mit Platz für Humor.</span><span lang="en">Cognitive behavioural therapy, as equals, with room for humour.</span></p>
+        <ol class="steps">
+          <li><b><span lang="de">Erstgespräch</span><span lang="en">Intro call</span></b><span lang="de">25 Minuten, kostenlos. Wir schauen, ob es passt.</span><span lang="en">25 minutes, free. We see whether it’s a good fit.</span></li>
+          <li><b><span lang="de">Kennenlernen</span><span lang="en">Getting started</span></b><span lang="de">Deine Situation, deine Geschichte, deine Stärken und Ziele.</span><span lang="en">Your situation, your history, your strengths and goals.</span></li>
+          <li><b><span lang="de">Verstehen und verändern</span><span lang="en">Understand and change</span></b><span lang="de">Zusammenhänge erkennen und Strategien für deinen Alltag entwickeln, die du auch ohne mich nutzen kannst.</span><span lang="en">Spot the connections and build strategies for everyday life that you can keep using without me.</span></li>
+        </ol>
+        <p class="note"><span lang="de">Nur online und für Erwachsene. Bei akuten Krisen oder wenn eine intensivere Versorgung nötig ist, braucht es ein anderes Behandlungssetting.</span><span lang="en">Online only, for adults. Acute crises or conditions needing more intensive care belong in a different treatment setting.</span></p>
+      </div>
+    </section>
+
+    <section class="section split" id="path">
+      <h2 class="reveal"><span lang="de">Werdegang</span><span lang="en">Background</span></h2>
+      <div class="reveal">
+        <h3><span lang="de">Erfahrung</span><span lang="en">Experience</span></h3>
+        <ul class="rows">
+          <li><time><span lang="de">seit 2025</span><span lang="en">since 2025</span></time><div><span lang="de">Ambulante Verhaltenstherapie im Rahmen der Ausbildung</span><span lang="en">Outpatient CBT as part of professional training</span></div></li>
+          <li><time>2024</time><div><span lang="de">Bezugstherapeutin in einer Rehaklinik, Gruppen- und Einzeltherapie</span><span lang="en">Primary therapist in a rehabilitation clinic, group and individual therapy</span></div></li>
+          <li><time>2023</time><div><span lang="de">Psychologin in einer Praxis für Psychotherapie und Neuropsychologie</span><span lang="en">Psychologist in a psychotherapy and neuropsychology practice</span></div></li>
+          <li><time><span lang="de">seit 2022</span><span lang="en">since 2022</span></time><div><span lang="de">Freiberufliche Psychologin und Gesangstherapeutin</span><span lang="en">Self-employed psychologist and singing therapist</span></div></li>
+        </ul>
+        <h3><span lang="de">Ausbildung</span><span lang="en">Education</span></h3>
+        <ul class="rows">
+          <li><time><span lang="de">seit 2022</span><span lang="en">since 2022</span></time><div><span lang="de">Psychologische Psychotherapeutin in Ausbildung (Verhaltenstherapie)</span><span lang="en">Training as a psychological psychotherapist (CBT)</span><small>Institut für Integrative Psychotherapieausbildung Berlin</small></div></li>
+          <li><time>2023</time><div><span lang="de">Heilkundeerlaubnis, beschränkt auf Psychotherapie</span><span lang="en">Permit to practise psychotherapy (Heilpraktikergesetz)</span><small>Gesundheitsamt Lichtenberg, Berlin</small></div></li>
+          <li><time>2022</time><div><span lang="de">M.Sc. Psychologie</span><span lang="en">MSc Psychology</span><small>Universität Salzburg</small></div></li>
+          <li><time>2022</time><div><span lang="de">Gesangstherapeutin</span><span lang="en">Singing therapist</span><small>ISGC <span lang="de">Wien</span><span lang="en">Vienna</span></small></div></li>
+          <li><time>2022</time><div><span lang="de">Mentorin</span><span lang="en">Mentor training</span><small>Universität Salzburg</small></div></li>
+          <li><time>2020</time><div><span lang="de">B.Sc. Psychologie</span><span lang="en">BSc Psychology</span><small>Universität Salzburg</small></div></li>
+        </ul>
+        <details class="more">
+          <summary><span lang="de">Masterarbeit und Mitgliedschaften</span><span lang="en">Master’s thesis and memberships</span></summary>
+          <div lang="de"><p>Masterarbeit (2022): „Der Einfluss von Selbstdistanzierung auf die retrospektive Einschätzung von Emotionen, der subjektiven Leistung und dem Vermeidungsverhalten bei Rockbands.“</p><p>Mitglied der Deutschen PsychotherapeutenVereinigung (DPtV) und der Deutschen Gesellschaft für Verhaltenstherapie (DGVT).</p></div>
+          <div lang="en"><p>Master’s thesis (2022): “The influence of self-distancing on retrospective assessments of emotions, subjective performance and avoidance behaviour in rock bands.”</p><p>Member of the German Psychotherapists Association (DPtV) and the German Association for Behaviour Therapy (DGVT).</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-inner reveal">
+        <h2><span lang="de">Schreib mir.</span><span lang="en">Get in touch.</span></h2>
+        <p lang="de">In einem kostenlosen 25-minütigen Kennenlerngespräch (online) sprechen wir über dein Anliegen und schauen, ob die Zusammenarbeit für dich passt.</p>
+        <p lang="en">In a free 25-minute introductory call (online), we talk about your concerns and explore whether working together feels right for you.</p>
+        <div class="actions">
+          <a class="btn light" href="mailto:Carolin@voicepsychology.de">Carolin@voicepsychology.de</a>
+          <a class="btn outline" href="tel:+4916096443032">0160 9644 3032</a>
+        </div>
+      </div>
+      <p class="crisis">
+        <span lang="de">Kein Notfallangebot. In einer akuten Krise wende dich bitte an den Notruf <a href="tel:112">112</a> oder die TelefonSeelsorge <a href="tel:08001110111">0800 111 0 111</a>.</span>
+        <span lang="en">This is not an emergency service. In an acute crisis, please call <a href="tel:112">112</a> or TelefonSeelsorge on <a href="tel:08001110111">0800 111 0 111</a>.</span>
+      </p>
+    </section>
   </main>
+
+  <footer class="foot">
+    <p>© 2026 Voice Psychology – Carolin Paul · Berlin</p>
+    <p><a href="impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a></p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
