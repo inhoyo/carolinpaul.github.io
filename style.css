@@ -139,6 +139,18 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
   .pinned .thread-note { margin-top: 1rem; max-width: none; }
 }
 
+/* Drawings that grow with the scroll */
+.doodle { display: block; width: 9rem; height: auto; overflow: visible; fill: none; stroke: var(--sand); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.note { width: 14rem; margin-top: 2.5rem; stroke-width: 3.5; }
+.wool.note { width: 19rem; max-width: 100%; margin: .5rem 0 0 -1.5rem; }
+.mail { width: 7rem; margin: 0 0 1.5rem; }
+.wool.mail { width: 13rem; margin: 0 0 .5rem -1rem; }
+.trail { position: relative; padding-left: 2rem; }
+.trail::before { content: ""; position: absolute; left: .3rem; top: 0; bottom: 2.5rem; width: 2px; background: var(--clay); transform-origin: top; transform: scaleY(var(--grow, 1)); }
+.trail .rows li { position: relative; }
+.trail .rows li::before { content: ""; position: absolute; left: -2rem; top: 1.15rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--clay); box-shadow: 0 0 0 3px var(--cream); transition: transform .3s; }
+.trail.live .rows li:not(.passed)::before { transform: scale(0); }
+
 /* Contact */
 .contact { background: var(--clay); color: #fff; padding: clamp(3.5rem, 7vw, 6rem) var(--pad) 2.5rem; }
 .contact-inner, .crisis { max-width: var(--wide); margin: 0 auto; }
@@ -182,6 +194,8 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
   .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
   .hero-text .actions { order: 1; }
   .hero-text .lead { order: 2; margin: 1.5rem 0 0; }
+  .note { width: 9rem; margin: 1.5rem auto 0; }
+  .wool.note { width: 15rem; margin: .5rem auto 0; }
   .thread-steps { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   /* one step at a time on a phone, stacked in the same spot */
   .pinned .thread-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }

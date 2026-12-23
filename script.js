@@ -54,6 +54,80 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* Small drawings that follow the scroll. Without this script they are simply shown complete. */
+  var drawings = $$('.doodle path'), trail = $('.trail'), dots = $$('.trail .rows li');
+  function follow() {
+    var h = innerHeight;
+    drawings.forEach(function (path) {
+      var svg = path.ownerSVGElement, knit = svg.wool;
+      var top = (knit ? knit.canvas : svg).getBoundingClientRect().top;
+      // finished by 40% up the screen, or at the page's end if it cannot get that high
+      var highest = top - (document.documentElement.scrollHeight - h - scrollY);
+      var end = Math.max(h * 0.4, highest);
+      var k = calm || top <= end ? 1 : Math.max(0, Math.min(1, (h * 0.9 - top) / Math.max(1, h * 0.9 - end)));
+      path.style.strokeDasharray = '1 1';
+      path.style.strokeDashoffset = 1 - k;
+      path.style.visibility = k ? 'visible' : 'hidden';
+      if (!knit) return;
+      var frame = Math.ceil(k * 36) - 1;
+      if (frame === knit.shown) return;
+      knit.shown = frame;
+      var pen = knit.canvas.getContext('2d');
+      pen.clearRect(0, 0, knit.canvas.width, knit.canvas.height);
+      if (frame >= 0) pen.drawImage(knit.images[frame], 0, 0);
+    });
+    if (trail) {
+      var r = trail.getBoundingClientRect(), reach = h * 0.7;
+      trail.style.setProperty('--grow', calm ? 1 : Math.max(0, Math.min(1, (reach - r.top) / r.height)));
+      dots.forEach(function (li) {
+        li.classList.toggle('passed', calm || li.getBoundingClientRect().top + 20 < reach);
+      });
+      trail.classList.add('live');
+    }
+  }
+  // The notes and the envelope swap to rendered wool (tools/shapes.py) once their frames are in.
+  var lean = calm || (navigator.connection && navigator.connection.saveData);
+  function wool(svg) {
+    var name = svg.classList.contains('note') ? 'note' : 'mail', images = [], left = 36;
+    var done = function () {
+      if (--left || !images.every(function (img) { return img.naturalWidth > 0; })) return;
+      var canvas = document.createElement('canvas');
+      canvas.className = 'doodle wool ' + name;
+      canvas.setAttribute('aria-hidden', 'true');
+      canvas.width = images[0].naturalWidth;
+      canvas.height = images[0].naturalHeight;
+      svg.parentNode.insertBefore(canvas, svg);
+      svg.style.display = 'none';
+      svg.wool = { canvas: canvas, images: images, shown: -1 };
+      follow();
+    };
+    for (var i = 0; i < 36; i++) {
+      var img = new Image();
+      img.onload = img.onerror = done;
+      img.src = 'assets/shapes/' + name + '/' + ('00' + i).slice(-3) + '.webp';
+      images.push(img);
+    }
+  }
+  if (!lean && 'IntersectionObserver' in window) {
+    var soon = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        soon.unobserve(e.target);
+        wool(e.target);
+      });
+    }, { rootMargin: '100% 0px' });
+    drawings.forEach(function (path) { soon.observe(path.ownerSVGElement); });
+  }
+  var pending = false;
+  addEventListener('scroll', function () {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; follow(); });
+  }, { passive: true });
+  addEventListener('resize', follow);
+  buttons.forEach(function (b) { b.addEventListener('click', follow); });
+  follow();
+
   /* Scroll scene: a knotted line comes undone as the page scrolls, left end first. */
   var scene = $('.thread');
   var canvas = $('.thread-line');
