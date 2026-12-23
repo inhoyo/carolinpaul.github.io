@@ -54,46 +54,131 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* Hero wave: restless on the left, settling into a steady rhythm on the right */
-  var canvas = $('.wave');
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext('2d'), w = 0, h = 0, raf = 0, visible = true;
-    var lines = [{ color: 'rgba(109,44,76,.6)', amp: 1, speed: 1, shift: 0 }];
-    var draw = function (ms) {
-      var t = ms / 1000;
-      ctx.clearRect(0, 0, w, h);
-      lines.forEach(function (l) {
-        ctx.beginPath();
-        for (var x = 0; x <= w + 4; x += 4) {
-          var p = x / w, noise = Math.pow(1 - Math.min(p, 1), 2);
-          var y = h / 2
-            + Math.sin(x * 0.011 - t * l.speed + l.shift) * h * 0.24 * l.amp
-            + Math.sin(x * 0.047 + t * 1.7 * l.speed + l.shift * 3) * h * 0.2 * noise
-            + Math.sin(x * 0.083 - t * 2.3 + l.shift) * h * 0.1 * noise;
-          if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-        }
-        ctx.strokeStyle = l.color;
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-      });
+  /* Scroll scene: a knotted line comes undone as the page scrolls, left end first. */
+  var scene = $('.thread');
+  var canvas = $('.thread-line');
+  if (!scene || !canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var steps = $$('.thread-steps li');
+  var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+  var smooth = function (t) { return t * t * (3 - 2 * t); };
+  // Pin only where motion is welcome and there is room for it; otherwise the steps are a plain list.
+  var pinned = !calm && matchMedia('(min-height: 34rem)').matches;
+  scene.classList.toggle('pinned', pinned);
+
+  var w = 0, h = 0, last = -1, current = -1;
+
+  // Rendered wool frames (tools/thread.py). The drawn line stands in until they have loaded.
+  var COUNT = 72, sets = {}, frames = null, wanted = '';
+  var saveData = navigator.connection && navigator.connection.saveData;
+  function loadFrames() {
+    var cut = w / h < 1.9 ? 'tall' : 'wide';
+    if (!pinned || saveData || !near) return;
+    wanted = cut;
+    if (sets[cut]) { frames = sets[cut].ready ? sets[cut] : null; return; }
+    var set = sets[cut] = [];
+    var left = COUNT;
+    var done = function () {
+      if (--left) return;
+      set.ready = set.every(function (img) { return img.naturalWidth > 0; });
+      if (set.ready && wanted === cut) { frames = set; last = -1; update(); }
     };
-    var loop = function (ms) { draw(ms); raf = requestAnimationFrame(loop); };
-    var run = function () {
-      cancelAnimationFrame(raf);
-      if (calm) draw(0); else if (visible) raf = requestAnimationFrame(loop);
-    };
-    var size = function () {
-      var dpr = Math.min(devicePixelRatio || 1, 2);
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(0);
-      run();
-    };
-    addEventListener('resize', size);
-    size();
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; run(); }).observe(canvas);
+    frames = null;
+    for (var i = 0; i < COUNT; i++) {
+      var img = new Image();
+      img.onload = img.onerror = done;
+      img.src = 'assets/thread/' + cut + '/' + ('00' + i).slice(-3) + '.webp';
+      set.push(img);
     }
   }
+
+  function paint(q) {
+    if (!frames || !pinned) { draw(q); return; }
+    var img = frames[Math.round(q * (COUNT - 1))];
+    var scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    var iw = img.naturalWidth * scale, ih = img.naturalHeight * scale;
+    var left = (w - iw) / 2;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, left, (h - ih) / 2, iw, ih);
+    // let the strand fade out at both ends instead of stopping at the picture's edge
+    var fade = ctx.createLinearGradient(left, 0, left + iw, 0);
+    fade.addColorStop(0, '#000');
+    fade.addColorStop(0.07, 'rgba(0,0,0,0)');
+    fade.addColorStop(0.93, 'rgba(0,0,0,0)');
+    fade.addColorStop(1, '#000');
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = fade;
+    ctx.fillRect(left, 0, iw, h);
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function draw(q) {
+    var N = 900, TAU = Math.PI * 2;
+    var rx = Math.min(w * 0.42, h * 0.9), ry = h * 0.42;
+    ctx.clearRect(0, 0, w, h);
+    ctx.beginPath();
+    for (var i = 0; i <= N; i++) {
+      var s = i / N;
+      var k = smooth(clamp((q - s * 0.45) / 0.55));
+      var kx = w / 2 + rx * (0.68 * Math.sin(TAU * 5 * s) + 0.32 * Math.sin(TAU * 11 * s + 1));
+      var ky = h / 2 + ry * (0.66 * Math.cos(TAU * 7 * s) + 0.34 * Math.sin(TAU * 13 * s));
+      var cx = s * w;
+      var cy = h / 2 + Math.sin(s * TAU * 2) * h * 0.09;
+      var x = kx + (cx - kx) * k, y = ky + (cy - ky) * k;
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.strokeStyle = '#e8c4d6';
+    ctx.lineWidth = 2;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+  function update() {
+    var r = scene.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    var p = pinned ? clamp(-r.top / Math.max(1, r.height - innerHeight)) : 1;
+    var q = pinned ? clamp((p - 0.04) / 0.82) : 1;
+    if (Math.abs(q - last) > 0.0005) { last = q; paint(q); }
+    var step = Math.min(2, Math.floor(p * 3));
+    if (step !== current) {
+      current = step;
+      steps.forEach(function (li, i) { li.classList.toggle('on', i === step); });
+    }
+  }
+  function size() {
+    // Text comes first: if it leaves the line too little room, show the plain list instead.
+    pinned = !calm && matchMedia('(min-height: 34rem)').matches;
+    scene.classList.toggle('pinned', pinned);
+    if (pinned && canvas.clientHeight < 110) {
+      pinned = false;
+      scene.classList.remove('pinned');
+    }
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    last = -1;
+    loadFrames();
+    update();
+  }
+  var queued = false;
+  addEventListener('scroll', function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; update(); });
+  }, { passive: true });
+  addEventListener('resize', size);
+  // fetch the frames only once the scene is about to be reached
+  var near = !('IntersectionObserver' in window);
+  if (!near) {
+    var watch = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      near = true;
+      watch.disconnect();
+      loadFrames();
+      last = -1;
+      update();
+    }, { rootMargin: '100% 0px' });
+    watch.observe(scene);
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', size); });
+  size();
 })();
