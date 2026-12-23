@@ -35,7 +35,7 @@ p { margin: 0 0 1em; }
 a { color: inherit; }
 img { display: block; max-width: 100%; height: auto; }
 :focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; }
-.music :focus-visible, .contact :focus-visible { outline-color: var(--sand); }
+.contact :focus-visible { outline-color: var(--sand); }
 
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 30; background: var(--paper); padding: .6rem 1rem; }
 .skip:focus { top: 1rem; }
@@ -82,7 +82,12 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
 .status { color: var(--clay); font-weight: 600; font-size: .9rem; }
 .lead { color: var(--muted); max-width: 32rem; font-size: 1.1em; margin-bottom: 1.8rem; }
 .portrait { margin: 0; justify-self: end; width: min(100%, 22rem); }
-.portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 45% 40%; border-radius: .75rem; }
+.frame { position: relative; }
+.portrait img, .portrait video { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 45% 40%; border-radius: .75rem; }
+.portrait video { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .8s; }
+.portrait video.on { opacity: 1; }
+.motion { position: absolute; right: .5rem; top: .5rem; min-height: 2.75rem; padding: 0 .9rem; border: 0; border-radius: 99px; background: rgba(32, 27, 31, .72); color: #fff; font: 600 .8rem var(--sans); cursor: pointer; }
+.motion[hidden] { display: none; }
 .portrait figcaption { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
 
 /* Sections: heading left, content right */
@@ -91,19 +96,22 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
 .section + .section { border-top: 1px solid var(--line); }
 .split h2 { margin: 0; }
 .big { font: 500 clamp(1.25rem, 1.1rem + .6vw, 1.55rem)/1.45 var(--serif); }
-.music { background: var(--plum); color: #fff; }
+.music { background: #f4eaf0; color: var(--ink); }
+.music .doodle { stroke: var(--clay); }
 
 .more summary { cursor: pointer; color: var(--clay); font-weight: 600; min-height: 2.75rem; display: flex; align-items: center; gap: .5rem; list-style: none; }
 .more summary::-webkit-details-marker { display: none; }
 .more summary::after { content: "+"; font-size: 1.3rem; }
 .more[open] summary::after { content: "\2212"; }
 .more > div { color: var(--muted); padding-top: .5rem; }
-.music .more summary { color: var(--sand); }
-.music .more > div { color: #e6dde3; }
 
 .topics { list-style: none; margin: 0 0 2rem; padding: 0; }
 .topics li { padding: .75rem 0; border-bottom: 1px solid var(--line); font: 500 1.2rem/1.4 var(--serif); }
 .topics li:first-child { padding-top: 0; }
+.split h3 { font: 600 1rem/1.4 var(--sans); color: var(--clay); margin: 0 0 .5rem; }
+.older { margin: -1.75rem 0 2.5rem; }
+.older .rows { margin: 0; }
+.older > div, .older .rows { color: var(--ink); }
 .welcome { margin: 0; }
 
 .rows { list-style: none; margin: 0 0 2.5rem; padding: 0; }
@@ -202,7 +210,7 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
   .pinned .thread-steps li { grid-area: 1 / 1; opacity: 0; }
   .pinned .thread-steps li.on { opacity: 1; }
   .portrait { order: -1; justify-self: stretch; width: 100%; max-width: 28rem; }
-  .portrait img { aspect-ratio: 3 / 2; object-position: 50% 30%; }
+  .portrait img, .portrait video { aspect-ratio: 3 / 2; object-position: 50% 30%; }
 }
 @media (max-width: 24rem) {
   .brand { font-size: 1.05rem; }

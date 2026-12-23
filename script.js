@@ -54,6 +54,27 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* Portrait loop: only with motion welcome and no data saver; plays while on screen, can be paused. */
+  var clip = $('.portrait video'), toggle = $('.motion');
+  if (clip && toggle && !calm && !(navigator.connection && navigator.connection.saveData) && 'IntersectionObserver' in window) {
+    var stopped = false, seen = false;
+    var run = function () {
+      if (seen && !stopped) { var p = clip.play(); if (p) p.catch(function () {}); }
+      else clip.pause();
+    };
+    clip.muted = true;
+    clip.addEventListener('playing', function () { clip.classList.add('on'); toggle.hidden = false; });
+    toggle.addEventListener('click', function () {
+      stopped = !stopped;
+      toggle.setAttribute('aria-pressed', String(stopped));
+      run();
+    });
+    new IntersectionObserver(function (entries) {
+      seen = entries[0].isIntersecting;
+      run();
+    }, { threshold: 0.4 }).observe(clip);
+  }
+
   /* Small drawings that follow the scroll. Without this script they are simply shown complete. */
   var drawings = $$('.doodle path'), trail = $('.trail'), dots = $$('.trail .rows li');
   function follow() {
@@ -125,6 +146,7 @@
     requestAnimationFrame(function () { pending = false; follow(); });
   }, { passive: true });
   addEventListener('resize', follow);
+  $$('details').forEach(function (d) { d.addEventListener('toggle', follow); });
   buttons.forEach(function (b) { b.addEventListener('click', follow); });
   follow();
 
