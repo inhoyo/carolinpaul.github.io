@@ -134,7 +134,7 @@
   var canvas = $('.thread-line');
   if (!scene || !canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var steps = $$('.thread-steps li');
+  var steps = $$('.thread-steps li'), note = $('.thread-note');
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var smooth = function (t) { return t * t * (3 - 2 * t); };
   // Pin only where motion is welcome and there is room for it; otherwise the steps are a plain list.
@@ -212,11 +212,15 @@
     var p = pinned ? clamp(-r.top / Math.max(1, r.height - innerHeight)) : 1;
     var q = pinned ? clamp((p - 0.04) / 0.82) : 1;
     if (Math.abs(q - last) > 0.0005) { last = q; paint(q); }
-    var step = Math.min(2, Math.floor(p * 3));
+    var step = p < 0.02 ? -1 : Math.min(2, Math.floor(p * 3));
     if (step !== current) {
       current = step;
-      steps.forEach(function (li, i) { li.classList.toggle('on', i === step); });
+      steps.forEach(function (li, i) {
+        li.classList.toggle('on', i === step);
+        li.classList.toggle('seen', i < step);
+      });
     }
+    if (note) note.classList.toggle('on', p > 0.84);
   }
   function size() {
     // Text comes first: if it leaves the line too little room, show the plain list instead.

@@ -128,13 +128,22 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
 .pinned { height: 320vh; height: 320svh; }
 .pinned .thread-pin { position: sticky; top: 4.3rem; height: calc(100vh - 4.3rem); height: calc(100svh - 4.3rem); }
 .pinned .thread-line { flex: 1; min-height: 0; height: auto; margin: 1rem 0; }
-.pinned .thread-steps li { transition: opacity .3s, border-color .3s; opacity: .35; }
-.pinned .thread-steps li.on { opacity: 1; border-color: var(--sand); }
+/* each step rises in as the thread reaches it, and its rule draws across */
+.pinned .thread-steps li { position: relative; opacity: 0; translate: 0 2rem; transition: opacity .55s ease-out, translate .7s cubic-bezier(.16, 1, .3, 1); }
+.pinned .thread-steps li::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--sand); transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.16, 1, .3, 1); }
+.pinned .thread-steps li.seen { opacity: .65; translate: 0 0; }
+.pinned .thread-steps li.on { opacity: 1; translate: 0 0; }
+.pinned .thread-steps li.on::after, .pinned .thread-steps li.seen::after { transform: scaleX(1); }
+.pinned .thread-steps b { display: block; font: 500 clamp(1.35rem, 1.1rem + .8vw, 1.7rem)/1.25 var(--serif); margin-bottom: .2rem; }
+.pinned .thread-steps p { color: #fff; }
+.pinned .thread-note { opacity: 0; transition: opacity .6s ease-out; }
+.pinned .thread-note.on { opacity: 1; }
+.pinned .thread-pin { padding-bottom: clamp(1.5rem, 5vh, 3.5rem); }
 
 .pinned .thread-line { filter: brightness(1.18); }
 /* on wide screens the heading takes one row, so the thread gets the height */
 @media (min-width: 56.01rem) {
-  .pinned .thread-pin { padding-block: clamp(1rem, 3vh, 2.5rem); }
+  .pinned .thread-pin { padding-block: clamp(1rem, 3vh, 2.5rem) clamp(1.5rem, 5vh, 3.5rem); }
   .pinned .thread-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; }
   .pinned .thread-head h2 { font-size: clamp(2rem, 1.2rem + 2vw, 2.8rem); margin: 0; }
   .pinned .thread-head p { max-width: 20rem; }
@@ -203,6 +212,10 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
   /* one step at a time on a phone, stacked in the same spot */
   .pinned .thread-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pinned .thread-steps li { grid-area: 1 / 1; opacity: 0; }
+  /* sharing one spot: the old step is gone before the new one comes in */
+  .pinned .thread-steps li, .pinned .thread-steps li.seen { transition: opacity .18s, translate .18s; }
+  .pinned .thread-steps li.seen { opacity: 0; translate: 0 -1rem; }
+  .pinned .thread-steps li.on { transition: opacity .45s ease-out .2s, translate .6s cubic-bezier(.16, 1, .3, 1) .2s; }
   .pinned .thread-steps li.on { opacity: 1; }
   .portrait { order: -1; justify-self: stretch; width: 100%; max-width: 28rem; }
   .portrait img { aspect-ratio: 3 / 2; object-position: 50% 30%; }
