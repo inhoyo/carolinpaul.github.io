@@ -35,6 +35,24 @@
     addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   }
 
+  /* Copy the mail address, for visitors without a mail app. In the hero it is offered once the mail button was used. */
+  var MAIL = 'Carolin@voicepsychology.de', said = $('#said');
+  $$('.copy').forEach(function (b) {
+    var timer;
+    if (!b.classList.contains('copy-line')) b.hidden = !navigator.clipboard;
+    b.addEventListener('click', function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(MAIL) : Promise.reject()).then(function () {
+        b.classList.add('copied');
+        said.textContent = root.lang === 'de' ? 'Adresse kopiert' : 'Address copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () { b.classList.remove('copied'); said.textContent = ''; }, 2500);
+      }, function () { location.hash = 'contact'; });
+    });
+  });
+  $$('.hero a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () { $('.copy-line').hidden = false; });
+  });
+
   /* Header shadow */
   var nav = $('.nav');
   function onScroll() { nav.classList.toggle('scrolled', scrollY > 10); }

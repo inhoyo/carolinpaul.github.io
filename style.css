@@ -1,4 +1,6 @@
-/* No external fonts or requests: keeps the site fast and avoids passing visitor IPs to third parties. */
+/* No external requests: keeps the site fast and avoids passing visitor IPs to third parties. */
+/* Newsreader (SIL Open Font License, assets/fonts/OFL.txt), served from this site. */
+@font-face { font-family: "Newsreader"; src: url("assets/fonts/newsreader.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 :root {
   --cream: #fbfaf8;
   --paper: #ffffff;
@@ -8,7 +10,7 @@
   --plum: #33202f;
   --sand: #e8c4d6;
   --line: rgba(36, 28, 34, .12);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   --pad: clamp(1.25rem, 5vw, 4rem);
   --wide: 66rem;
@@ -76,6 +78,15 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
 .btn.outline { background: transparent; border-color: rgba(255, 255, 255, .5); }
 .btn.outline:hover { background: rgba(255, 255, 255, .1); }
 .link { text-underline-offset: .3em; }
+button.btn { font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
+/* both labels share one cell, so the button keeps its width when it answers */
+.copy { display: inline-grid; }
+.copy[hidden] { display: none; }
+.copy > span { grid-area: 1 / 1; }
+.copy .done, .copy.copied .ask { visibility: hidden; }
+.copy.copied .done { visibility: visible; }
+.copy-line { margin-top: 1rem; padding: .5rem 0; min-height: 2.75rem; align-content: center; border: 0; background: none; color: var(--clay); font: 600 .95rem/1.5 var(--sans); text-align: left; text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); max-width: calc(var(--wide) + 2 * var(--pad)); margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) var(--pad) clamp(3rem, 6vw, 5rem); }
@@ -125,7 +136,7 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
 .thread-steps b::before { content: counter(step) ". "; color: var(--sand); }
 .thread-steps p { color: #e6dde3; margin: .3rem 0 0; }
 .thread-note { font-size: .85rem; color: #cdbfc8; margin: 1.5rem 0 0; max-width: 40rem; }
-.pinned { height: 320vh; height: 320svh; }
+.pinned { height: 200vh; height: 200svh; }
 .pinned .thread-pin { position: sticky; top: 4.3rem; height: calc(100vh - 4.3rem); height: calc(100svh - 4.3rem); }
 .pinned .thread-line { flex: 1; min-height: 0; height: auto; margin: 1rem 0; }
 /* each step rises in as the thread reaches it, and its rule draws across */
@@ -205,6 +216,7 @@ main { overflow-x: clip; } /* stops decorations widening the page on phones */
   /* button above the intro text so it shows on the first phone screen */
   .hero-text { display: flex; flex-direction: column; align-items: flex-start; }
   .hero-text .actions { order: 1; }
+  .hero-text .copy-line { order: 1; margin-top: .5rem; }
   .hero-text .lead { order: 2; margin: 1.5rem 0 0; }
   .note { width: 9rem; margin: 1.5rem auto 0; }
   .wool.note { width: 15rem; margin: .5rem auto 0; }

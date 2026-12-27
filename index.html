@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#fbfaf8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236d2c4c'/%3E%3Cpath d='M6 16q3-9 5 0t5 0 5 0 5 0' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="lang.js"></script>
 </head>
@@ -26,8 +27,8 @@
     <a class="brand" href="#top">Carolin Paul<small>Voice Psychology</small></a>
     <nav id="menu" class="menu">
       <a href="#about"><span lang="de">Über mich</span><span lang="en">About</span></a>
-      <a href="#focus"><span lang="de">Themen</span><span lang="en">Topics</span></a>
       <a href="#approach"><span lang="de">Arbeitsweise</span><span lang="en">Approach</span></a>
+      <a href="#focus"><span lang="de">Themen</span><span lang="en">Topics</span></a>
       <a href="#path"><span lang="de">Werdegang</span><span lang="en">Background</span></a>
       <a href="#contact"><span lang="de">Kontakt</span><span lang="en">Contact</span></a>
     </nav>
@@ -45,15 +46,32 @@
         <h1 class="rise" style="--d:1"><span lang="de">Sich selbst verstehen ist die Basis für Veränderung.</span><span lang="en">Understanding ourselves is the foundation for change.</span></h1>
         <p class="lead rise" style="--d:2"><span lang="de">Ich bin Carolin Paul, Psychologin (M.Sc.), und arbeite mit Erwachsenen. Auch die Welt von Musiker*innen und Performer*innen ist mir besonders vertraut.</span><span lang="en">I’m Carolin Paul, a psychologist (MSc) working with adults. I also know the world of musicians and performers especially well.</span></p>
         <div class="actions rise" style="--d:3">
-          <a class="btn" lang="de" href="mailto:Carolin@voicepsychology.de?subject=Anfrage%20Erstgespr%C3%A4ch&amp;body=Hallo%20Carolin%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Erstgespr%C3%A4ch.%0ADarum%20geht%20es%20%28kurz%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Kostenloses Erstgespräch anfragen</a>
-          <a class="btn" lang="en" href="mailto:Carolin@voicepsychology.de?subject=Intro%20call%20request&amp;body=Hi%20Carolin%2C%0A%0AI%20would%20like%20to%20book%20a%20free%20intro%20call.%0ABriefly%2C%20what%20it%20is%20about%3A%0A%0ABest%20wishes">Request a free intro call</a>
+          <a class="btn" lang="de" href="mailto:Carolin@voicepsychology.de?subject=Anfrage%20Erstgespr%C3%A4ch&amp;body=Hallo%20Carolin%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Erstgespr%C3%A4ch.%0ADiese%20Zeiten%20passen%20mir%20gut%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Kostenloses Erstgespräch anfragen</a>
+          <a class="btn" lang="en" href="mailto:Carolin@voicepsychology.de?subject=Intro%20call%20request&amp;body=Hi%20Carolin%2C%0A%0AI%20would%20like%20to%20book%20a%20free%20intro%20call.%0AThese%20times%20would%20suit%20me%3A%0A%0ABest%20wishes">Request a free intro call</a>
           <a class="link" href="#about"><span lang="de">Mehr über mich</span><span lang="en">More about me</span></a>
         </div>
+        <button type="button" class="copy copy-line" hidden>
+          <span class="ask"><span lang="de">Kein Mailprogramm? Carolin@voicepsychology.de kopieren</span><span lang="en">No mail app? Copy Carolin@voicepsychology.de</span></span>
+          <span class="done"><span lang="de">Adresse kopiert</span><span lang="en">Address copied</span></span>
+        </button>
       </div>
       <figure class="portrait rise" style="--d:2">
         <img src="assets/carolin-paul.jpg" width="700" height="700" alt="Carolin Paul" fetchpriority="high">
         <figcaption><span lang="de">Carolin Paul, Psychologin (sie/ihr)</span><span lang="en">Carolin Paul, psychologist (she/her)</span></figcaption>
       </figure>
+    </section>
+
+    <section class="section split" id="about">
+      <h2 class="reveal"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
+      <div class="reveal">
+        <p class="big"><span lang="de">Mich fasziniert, wie unterschiedlich Menschen denken, fühlen und mit Herausforderungen umgehen.</span><span lang="en">I’m fascinated by how differently people think, feel and respond to challenges.</span></p>
+        <p><span lang="de">Psychologisches Wissen erkläre ich verständlich und alltagsnah, damit du dich besser verstehst und zunehmend selbst weiterkommst.</span><span lang="en">I explain psychology in plain, practical terms, so you understand yourself better and can increasingly find your own way.</span></p>
+        <details class="more">
+          <summary><span lang="de">Mehr lesen</span><span lang="en">Read more</span></summary>
+          <div lang="de"><p>Ich habe in verschiedenen psychotherapeutischen und psychologischen Arbeitsbereichen Erfahrungen gesammelt und befinde mich seit 2022 in der Ausbildung zur Psychologischen Psychotherapeutin mit Schwerpunkt Verhaltenstherapie. Meine selbstständige psychotherapeutische Tätigkeit erfolgt aktuell auf Grundlage meiner Heilkundeerlaubnis, beschränkt auf das Gebiet der Psychotherapie.</p><p>Auch durch mein internationales persönliches Umfeld kenne ich viele der Herausforderungen, die mit dem Leben zwischen verschiedenen Kulturen verbunden sein können.</p></div>
+          <div lang="en"><p>I have gained experience across various psychological and psychotherapeutic settings and have been training towards full professional licensure as a psychological psychotherapist in Germany since 2022, specialising in cognitive behavioural therapy. My independent psychotherapy practice currently operates under the German Heilpraktikergesetz, with a permit restricted to psychotherapy.</p><p>My international personal background has also given me insight into the challenges of navigating life between different cultures.</p></div>
+        </details>
+      </div>
     </section>
 
     <section class="thread" id="approach" aria-labelledby="thread-title">
@@ -69,19 +87,6 @@
           <li><b><span lang="de">Verstehen und verändern</span><span lang="en">Understand and change</span></b><p><span lang="de">Zusammenhänge erkennen und Strategien für deinen Alltag entwickeln, die du auch ohne mich nutzen kannst.</span><span lang="en">Spot the connections and build strategies for everyday life that you can keep using without me.</span></p></li>
         </ol>
         <p class="thread-note"><span lang="de">Nur online und für Erwachsene. Bei akuten Krisen oder wenn eine intensivere Versorgung nötig ist, braucht es ein anderes Behandlungssetting.</span><span lang="en">Online only, for adults. Acute crises or conditions needing more intensive care belong in a different treatment setting.</span></p>
-      </div>
-    </section>
-
-    <section class="section split" id="about">
-      <h2 class="reveal"><span lang="de">Über mich</span><span lang="en">About me</span></h2>
-      <div class="reveal">
-        <p class="big"><span lang="de">Mich fasziniert, wie unterschiedlich Menschen denken, fühlen und mit Herausforderungen umgehen.</span><span lang="en">I’m fascinated by how differently people think, feel and respond to challenges.</span></p>
-        <p><span lang="de">Psychologisches Wissen erkläre ich verständlich und alltagsnah, damit du dich besser verstehst und zunehmend selbst weiterkommst.</span><span lang="en">I explain psychology in plain, practical terms, so you understand yourself better and can increasingly find your own way.</span></p>
-        <details class="more">
-          <summary><span lang="de">Mehr lesen</span><span lang="en">Read more</span></summary>
-          <div lang="de"><p>Ich habe in verschiedenen psychotherapeutischen und psychologischen Arbeitsbereichen Erfahrungen gesammelt und befinde mich seit 2022 in der Ausbildung zur Psychologischen Psychotherapeutin mit Schwerpunkt Verhaltenstherapie. Meine selbstständige psychotherapeutische Tätigkeit erfolgt aktuell auf Grundlage meiner Heilkundeerlaubnis, beschränkt auf das Gebiet der Psychotherapie.</p><p>Auch durch mein internationales persönliches Umfeld kenne ich viele der Herausforderungen, die mit dem Leben zwischen verschiedenen Kulturen verbunden sein können.</p></div>
-          <div lang="en"><p>I have gained experience across various psychological and psychotherapeutic settings and have been training towards full professional licensure as a psychological psychotherapist in Germany since 2022, specialising in cognitive behavioural therapy. My independent psychotherapy practice currently operates under the German Heilpraktikergesetz, with a permit restricted to psychotherapy.</p><p>My international personal background has also given me insight into the challenges of navigating life between different cultures.</p></div>
-        </details>
       </div>
     </section>
 
@@ -129,15 +134,10 @@
         <h3><span lang="de">Erfahrung</span><span lang="en">Experience</span></h3>
         <ul class="rows">
           <li><time><span lang="de">seit 2025</span><span lang="en">since 2025</span></time><div><span lang="de">Ambulante Verhaltenstherapie im Rahmen der Ausbildung</span><span lang="en">Outpatient CBT as part of professional training</span></div></li>
+          <li><time><span lang="de">seit 2022</span><span lang="en">since 2022</span></time><div><span lang="de">Freiberufliche Psychologin und Gesangstherapeutin</span><span lang="en">Self-employed psychologist and singing therapist</span></div></li>
           <li><time>2024</time><div><span lang="de">Bezugstherapeutin in einer Rehaklinik, Gruppen- und Einzeltherapie</span><span lang="en">Primary therapist in a rehabilitation clinic, group and individual therapy</span></div></li>
           <li><time>2023</time><div><span lang="de">Psychologin in einer Praxis für Psychotherapie und Neuropsychologie</span><span lang="en">Psychologist in a psychotherapy and neuropsychology practice</span></div></li>
         </ul>
-        <details class="more older">
-          <summary><span lang="de">Frühere Stationen</span><span lang="en">Earlier</span></summary>
-          <ul class="rows">
-            <li><time><span lang="de">seit 2022</span><span lang="en">since 2022</span></time><div><span lang="de">Freiberufliche Psychologin und Gesangstherapeutin</span><span lang="en">Self-employed psychologist and singing therapist</span></div></li>
-          </ul>
-        </details>
         <h3><span lang="de">Ausbildung</span><span lang="en">Education</span></h3>
         <ul class="rows">
           <li><time><span lang="de">seit 2022</span><span lang="en">since 2022</span></time><div><span lang="de">Psychologische Psychotherapeutin in Ausbildung (Verhaltenstherapie)</span><span lang="en">Training as a psychological psychotherapist (CBT)</span><small>Institut für Integrative Psychotherapieausbildung Berlin</small></div></li>
@@ -167,11 +167,15 @@
         <h2><span lang="de">Schreib mir.</span><span lang="en">Get in touch.</span></h2>
         <p lang="de">In einem kostenlosen 25-minütigen Kennenlerngespräch (online) sprechen wir über dein Anliegen und schauen, ob die Zusammenarbeit für dich passt.</p>
         <p lang="en">In a free 25-minute introductory call (online), we talk about your concerns and explore whether working together feels right for you.</p>
-        <p lang="de">So geht’s: Schreib ein paar Sätze, worum es geht, mehr braucht es nicht. Dann vereinbaren wir einen Termin, und alles Weitere besprechen wir im Gespräch.</p>
-        <p lang="en">How it works: send a few sentences about what’s on your mind, that’s enough. We then arrange a time, and talk through the rest on the call.</p>
+        <p lang="de">So geht’s: Schreib mir kurz, wann es dir passt. Worum es geht, besprechen wir in Ruhe im Gespräch. In die E-Mail muss davon noch nichts, sie ist nicht durchgängig verschlüsselt.</p>
+        <p lang="en">How it works: just tell me when would suit you. What it’s about can wait for the call. There’s no need to put it in the email, which isn’t end-to-end encrypted.</p>
         <div class="actions">
-          <a class="btn light" lang="de" href="mailto:Carolin@voicepsychology.de?subject=Anfrage%20Erstgespr%C3%A4ch&amp;body=Hallo%20Carolin%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Erstgespr%C3%A4ch.%0ADarum%20geht%20es%20%28kurz%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Carolin@voicepsychology.de</a>
-          <a class="btn light" lang="en" href="mailto:Carolin@voicepsychology.de?subject=Intro%20call%20request&amp;body=Hi%20Carolin%2C%0A%0AI%20would%20like%20to%20book%20a%20free%20intro%20call.%0ABriefly%2C%20what%20it%20is%20about%3A%0A%0ABest%20wishes">Carolin@voicepsychology.de</a>
+          <a class="btn light" lang="de" href="mailto:Carolin@voicepsychology.de?subject=Anfrage%20Erstgespr%C3%A4ch&amp;body=Hallo%20Carolin%2C%0A%0Aich%20interessiere%20mich%20f%C3%BCr%20ein%20kostenloses%20Erstgespr%C3%A4ch.%0ADiese%20Zeiten%20passen%20mir%20gut%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe">Carolin@voicepsychology.de</a>
+          <a class="btn light" lang="en" href="mailto:Carolin@voicepsychology.de?subject=Intro%20call%20request&amp;body=Hi%20Carolin%2C%0A%0AI%20would%20like%20to%20book%20a%20free%20intro%20call.%0AThese%20times%20would%20suit%20me%3A%0A%0ABest%20wishes">Carolin@voicepsychology.de</a>
+          <button type="button" class="btn outline copy" hidden>
+            <span class="ask"><span lang="de">Adresse kopieren</span><span lang="en">Copy address</span></span>
+            <span class="done"><span lang="de">Kopiert</span><span lang="en">Copied</span></span>
+          </button>
           <a class="btn outline" href="tel:+4916096443032">0160 9644 3032</a>
         </div>
       </div>
@@ -181,6 +185,7 @@
       </p>
     </section>
   </main>
+  <p class="sr" role="status" id="said"></p>
 
   <footer class="foot">
     <p>© 2026 Voice Psychology – Carolin Paul · Berlin</p>
