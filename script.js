@@ -53,9 +53,16 @@
     a.addEventListener('click', function () { $('.copy-line').hidden = false; });
   });
 
-  /* Header shadow */
-  var nav = $('.nav');
-  function onScroll() { nav.classList.toggle('scrolled', scrollY > 10); }
+  /* Header: shadow once scrolled, dark while a dark section is behind it */
+  var nav = $('.nav'), darkParts = $$('.thread, .contact');
+  function onScroll() {
+    var edge = nav.offsetHeight / 2;
+    nav.classList.toggle('scrolled', scrollY > 10);
+    nav.classList.toggle('dark', darkParts.some(function (el) {
+      var r = el.getBoundingClientRect();
+      return r.top <= edge && r.bottom > edge;
+    }));
+  }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -74,6 +81,7 @@
 
   /* Small drawings that follow the scroll. Without this script they are simply shown complete. */
   var drawings = $$('.doodle path'), trail = $('.trail'), dots = $$('.trail .rows li');
+  var themes = $('.themes'), topics = $$('.topics li');
   function follow() {
     var h = innerHeight;
     drawings.forEach(function (path) {
@@ -94,6 +102,16 @@
       pen.clearRect(0, 0, knit.canvas.width, knit.canvas.height);
       if (frame >= 0) pen.drawImage(knit.images[frame], 0, 0);
     });
+    if (themes && !calm) {
+      // the topic nearest the reading line is picked out
+      var best = null, nearest = Infinity;
+      topics.forEach(function (li) {
+        var b = li.getBoundingClientRect(), gap = Math.abs((b.top + b.bottom) / 2 - h * 0.45);
+        if (gap < nearest) { nearest = gap; best = li; }
+      });
+      topics.forEach(function (li) { li.classList.toggle('near', li === best); });
+      themes.classList.add('reading');
+    }
     if (trail) {
       var r = trail.getBoundingClientRect(), reach = h * 0.7;
       trail.style.setProperty('--grow', calm ? 1 : Math.max(0, Math.min(1, (reach - r.top) / r.height)));
@@ -103,14 +121,15 @@
       trail.classList.add('live');
     }
   }
-  // The notes and the envelope swap to rendered wool (tools/shapes.py) once their frames are in.
+  // The greeting swaps to rendered wool (tools/greeting.py) once their frames are in.
   var lean = calm || (navigator.connection && navigator.connection.saveData);
   function wool(svg) {
-    var name = svg.classList.contains('note') ? 'note' : 'mail', images = [], left = 36;
+    var images = [], left = 36;
     var done = function () {
       if (--left || !images.every(function (img) { return img.naturalWidth > 0; })) return;
       var canvas = document.createElement('canvas');
-      canvas.className = 'doodle wool ' + name;
+      canvas.className = 'doodle wool word';
+      canvas.lang = svg.lang || svg.getAttribute('lang');
       canvas.setAttribute('aria-hidden', 'true');
       canvas.width = images[0].naturalWidth;
       canvas.height = images[0].naturalHeight;
@@ -122,7 +141,7 @@
     for (var i = 0; i < 36; i++) {
       var img = new Image();
       img.onload = img.onerror = done;
-      img.src = 'assets/shapes/' + name + '/' + ('00' + i).slice(-3) + '.webp';
+      img.src = 'assets/wool/' + svg.dataset.wool + '/' + ('00' + i).slice(-3) + '.webp';
       images.push(img);
     }
   }
@@ -146,6 +165,134 @@
   $$('details').forEach(function (d) { d.addEventListener('toggle', follow); });
   buttons.forEach(function (b) { b.addEventListener('click', follow); });
   follow();
+
+  /* Harp: wool strings that can be pulled, strummed and heard. Sound only ever follows a press. */
+  var harp = $('.harp');
+  if (harp && harp.firstElementChild.getContext) (function () {
+    var board = harp.firstElementChild, pen = board.getContext('2d'), yarn = new Image();
+    var W = 0, H = 0, gap = 0, held = null, running = false, audio = null, tones = [];
+    var strings = [146.83, 185, 220, 246.94, 293.66, 369.99, 440].map(function (hz, i) {
+      var key = document.createElement('button');
+      key.type = 'button';
+      key.setAttribute('aria-label', (i + 1) + ' / 7');
+      harp.appendChild(key);
+      var s = { hz: hz, x: 0, thick: 30 - i * 1.8, pull: 0, at: 0.5, size: 0, since: 0, key: key };
+      key.addEventListener('click', function () { pluck(s, 22, 0.4, true); });
+      return s;
+    });
+    function tone(i) {
+      if (tones[i]) return tones[i];
+      // plucked string (Karplus-Strong), started from softened noise so it sounds like wool, not wire
+      var rate = audio.sampleRate, period = Math.round(rate / strings[i].hz - 0.5);
+      var buffer = audio.createBuffer(1, Math.floor(rate * 2.6), rate), d = buffer.getChannelData(0), soft = 0;
+      for (var n = 0; n < d.length; n++) {
+        if (n < period) { soft += 0.22 * (Math.random() * 2 - 1 - soft); d[n] = soft; }
+        else d[n] = 0.4985 * (d[n - period] + d[n - period + (n > period ? -1 : 0)]);
+      }
+      var peak = 0;
+      for (n = 0; n < d.length; n++) peak = Math.max(peak, Math.abs(d[n]));
+      for (n = 0; n < d.length; n++) d[n] *= Math.min(1, (d.length - n) / 8000) / peak;
+      return (tones[i] = buffer);
+    }
+    function sound(s, force) {
+      var Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      if (!audio) audio = new Audio();
+      if (audio.state === 'suspended') audio.resume();
+      var source = audio.createBufferSource(), volume = audio.createGain();
+      source.buffer = tone(strings.indexOf(s));
+      volume.gain.value = 0.12 + 0.22 * Math.min(1, force / 30);
+      source.connect(volume).connect(audio.destination);
+      source.start();
+    }
+    function pluck(s, size, at, loud) {
+      s.pull = 0;
+      s.size = calm ? 0 : size;
+      s.at = Math.max(0.08, Math.min(0.92, at));
+      s.since = performance.now();
+      if (loud) sound(s, Math.abs(size));
+      wake();
+    }
+    // sideways offset of the string at height u (0 top, 1 bottom)
+    function offset(s, u, now) {
+      if (s.pull) return s.pull * (u < s.at ? u / s.at : (1 - u) / (1 - s.at));
+      var t = (now - s.since) / 1000, sum = 0;
+      for (var n = 1; n < 4; n++) sum += Math.sin(n * Math.PI * s.at) / (n * n) * Math.sin(n * Math.PI * u) * Math.cos(n * 44 * t) * Math.exp(-t * (1.6 + n * 0.7));
+      return s.size * sum;
+    }
+    function paintHarp(now) {
+      var busy = false;
+      pen.clearRect(0, 0, W, H);
+      strings.forEach(function (s) {
+        var moving = s.pull || (s.size && now - s.since < 3200);
+        if (!moving) { pen.drawImage(yarn, s.x - s.thick / 2, 0, s.thick, H); return; }
+        busy = busy || !s.pull;
+        for (var y = 0; y < H; y += 3) {
+          pen.drawImage(yarn, 0, y / H * yarn.naturalHeight, yarn.naturalWidth, 3 / H * yarn.naturalHeight,
+            s.x - s.thick / 2 + offset(s, (y + 1.5) / H, now), y, s.thick, 3.4);
+        }
+      });
+      return busy;
+    }
+    function loop(now) { running = paintHarp(now); if (running) requestAnimationFrame(loop); }
+    function wake() { if (!running && yarn.naturalWidth) { running = true; requestAnimationFrame(loop); } }
+    function sizeHarp() {
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      W = harp.clientWidth; H = harp.clientHeight;
+      board.width = W * dpr; board.height = H * dpr;
+      pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gap = W / strings.length;
+      strings.forEach(function (s, i) {
+        s.x = gap * (i + 0.5);
+        s.key.style.left = (s.x - gap / 2 + 2) + 'px';
+        s.key.style.width = (gap - 4) + 'px';
+      });
+      if (yarn.naturalWidth) paintHarp(performance.now());
+    }
+    function spot(e) { var r = harp.getBoundingClientRect(); return { x: e.clientX - r.left, u: (e.clientY - r.top) / r.height }; }
+    function between(a, b) { return strings.filter(function (s) { return (a < s.x) !== (b < s.x); }); }
+    var lastX = null;
+    harp.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      var p = spot(e), s = strings[Math.max(0, Math.min(strings.length - 1, Math.floor(p.x / gap)))];
+      held = { string: s, at: p.u, from: p.x };
+      lastX = p.x;
+      if (e.pointerType === 'mouse') harp.setPointerCapture(e.pointerId);
+    });
+    harp.addEventListener('pointermove', function (e) {
+      var p = spot(e), before = lastX;
+      lastX = p.x;
+      if (!held) {
+        // passing over without pressing only stirs the strings, silently
+        if (before !== null && e.pointerType === 'mouse') between(before, p.x).forEach(function (s) { if (!s.size || performance.now() - s.since > 500) pluck(s, 5, p.u, false); });
+        return;
+      }
+      if (held.string) {
+        var s = held.string, pull = p.x - held.from;
+        if (Math.abs(pull) > gap * 0.55) {
+          pluck(s, (pull > 0 ? 1 : -1) * gap * 0.55, held.at, true);
+          between(s.x, p.x).forEach(function (o) { if (o !== s) pluck(o, (pull > 0 ? 1 : -1) * 24, p.u, true); });
+          held.string = null;
+        }
+        else { s.at = Math.max(0.08, Math.min(0.92, held.at)); s.size = 0; s.pull = calm ? 0 : pull; wake(); if (running) return; paintHarp(performance.now()); }
+      } else between(before, p.x).forEach(function (s) { pluck(s, (p.x > before ? 1 : -1) * 24, p.u, true); });
+    });
+    function letGo(e) {
+      if (held && held.string) {
+        var s = held.string, pull = s.pull || 0;
+        if (e.type === 'pointerup') pluck(s, Math.abs(pull) < 12 ? 18 : pull, held.at, true);
+        else { s.pull = 0; wake(); }
+      }
+      held = null;
+      if (e.type !== 'pointerup' || e.pointerType !== 'mouse') lastX = null;
+    }
+    harp.addEventListener('pointerup', letGo);
+    harp.addEventListener('pointercancel', letGo);
+    harp.addEventListener('pointerleave', function () { if (!held) lastX = null; });
+    yarn.onload = sizeHarp;
+    yarn.src = 'assets/wool/string.webp';
+    if ('ResizeObserver' in window) new ResizeObserver(sizeHarp).observe(harp); else addEventListener('resize', sizeHarp);
+  })();
 
   /* Scroll scene: a knotted line comes undone as the page scrolls, left end first. */
   var scene = $('.thread');
