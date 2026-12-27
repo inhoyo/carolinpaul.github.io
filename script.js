@@ -170,8 +170,9 @@
   var harp = $('.harp');
   if (harp && harp.firstElementChild.getContext) (function () {
     var board = harp.firstElementChild, pen = board.getContext('2d'), yarn = new Image();
-    var W = 0, H = 0, gap = 0, held = null, running = false, audio = null, tones = [];
-    var strings = [146.83, 185, 220, 246.94, 293.66, 369.99, 440].map(function (hz, i) {
+    var W = 0, H = 0, gap = 0, held = null, running = false, audio = null, master = null, primed = false, tones = [], owed = [];
+    // D major pentatonic from D4: phone speakers give almost nothing below ~250 Hz
+    var strings = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25].map(function (hz, i) {
       var key = document.createElement('button');
       key.type = 'button';
       key.setAttribute('aria-label', (i + 1) + ' / 7');
@@ -186,23 +187,59 @@
       var rate = audio.sampleRate, period = Math.round(rate / strings[i].hz - 0.5);
       var buffer = audio.createBuffer(1, Math.floor(rate * 2.6), rate), d = buffer.getChannelData(0), soft = 0;
       for (var n = 0; n < d.length; n++) {
-        if (n < period) { soft += 0.22 * (Math.random() * 2 - 1 - soft); d[n] = soft; }
-        else d[n] = 0.4985 * (d[n - period] + d[n - period + (n > period ? -1 : 0)]);
+        if (n < period) { soft += 0.5 * (Math.random() * 2 - 1 - soft); d[n] = soft; }
+        else d[n] = 0.4994 * (d[n - period] + d[n - period + (n > period ? -1 : 0)]);
       }
       var peak = 0;
       for (n = 0; n < d.length; n++) peak = Math.max(peak, Math.abs(d[n]));
       for (n = 0; n < d.length; n++) d[n] *= Math.min(1, (d.length - n) / 8000) / peak;
       return (tones[i] = buffer);
     }
+    // Phones only allow sound after a tap, and only if the context is made and resumed then. This is called
+    // from every press on the harp; a sound asked for earlier is kept briefly and played once the context runs.
+    function ready() {
+      var Context = window.AudioContext || window.webkitAudioContext;
+      if (!Context) return null;
+      if (!audio) {
+        // iPhones mute web audio while the silent switch is on, unless the page plays as media
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        audio = new Context();
+        master = audio.createDynamicsCompressor(); // keeps a strum of seven strings from distorting
+        master.threshold.value = -16;
+        master.knee.value = 12;
+        master.ratio.value = 6;
+        master.attack.value = 0.003;
+        master.release.value = 0.25;
+        master.connect(audio.destination);
+        audio.onstatechange = function () { if (audio.state === 'running') flush(); };
+      }
+      if (audio.state !== 'running') {
+        var started = audio.resume();
+        if (started && started.catch) started.catch(function () {});
+      }
+      return audio;
+    }
+    function unlock() {
+      if (!ready() || primed) return;
+      var quiet = audio.createBufferSource();
+      quiet.buffer = audio.createBuffer(1, 1, 22050);
+      quiet.connect(audio.destination);
+      quiet.start(0);
+      primed = true;
+    }
+    function flush() {
+      var now = performance.now();
+      owed.splice(0).forEach(function (o) { if (o && now - o.at < 1500) sound(o.s, o.force); });
+    }
     function sound(s, force) {
-      var Audio = window.AudioContext || window.webkitAudioContext;
-      if (!Audio) return;
-      if (!audio) audio = new Audio();
-      if (audio.state === 'suspended') audio.resume();
+      if (!ready()) return;
+      var i = strings.indexOf(s);
+      if (audio.state !== 'running') { owed[i] = { s: s, force: force, at: performance.now() }; return; }
       var source = audio.createBufferSource(), volume = audio.createGain();
-      source.buffer = tone(strings.indexOf(s));
-      volume.gain.value = 0.12 + 0.22 * Math.min(1, force / 30);
-      source.connect(volume).connect(audio.destination);
+      source.buffer = tone(i);
+      volume.gain.value = 0.4 + 0.4 * Math.min(1, force / 30);
+      source.connect(volume);
+      volume.connect(master);
       source.start();
     }
     function pluck(s, size, at, loud) {
@@ -254,6 +291,7 @@
     var lastX = null;
     harp.addEventListener('pointerdown', function (e) {
       if (e.button) return;
+      ready();
       var p = spot(e), s = strings[Math.max(0, Math.min(strings.length - 1, Math.floor(p.x / gap)))];
       held = { string: s, at: p.u, from: p.x };
       lastX = p.x;
@@ -286,6 +324,8 @@
       held = null;
       if (e.type !== 'pointerup' || e.pointerType !== 'mouse') lastX = null;
     }
+    // taps count as the gesture that lets the page make sound, on every phone browser
+    ['pointerup', 'touchend', 'click'].forEach(function (type) { harp.addEventListener(type, unlock, { passive: true }); });
     harp.addEventListener('pointerup', letGo);
     harp.addEventListener('pointercancel', letGo);
     harp.addEventListener('pointerleave', function () { if (!held) lastX = null; });
